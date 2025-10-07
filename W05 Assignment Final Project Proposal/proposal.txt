@@ -1,0 +1,50 @@
+CSE 111 Proposal for a Student Chosen Program
+
+    (This is a proposal. All proposals are written with our best
+    knowledge at the beginning of a project. As we progress from the
+    beginning to the end of a project, we gain more knowledge, and we
+    change some of our proposed ideas. Th
+    is is part of completing any
+    project and is fine.  However, we still must write a proposal so
+    that our teachers or supervisors know what we intend to do. Please
+    answer each of the following questions to the best of your
+    knowledge.)
+
+1. What is the title of your program?
+    - Budget Buddy — A simple budget analyzer from CSV files
+
+2. What real-world problem will your program address or help to solve?
+    - Many people download their bank or credit card transactions as CSV files but cannot easily see how much 
+    they spend in each category per month. This program will read those CSVs, clean up merchant names, automatically 
+    categorize transactions (food, rent, transport, etc.), and generate monthly summaries and simple charts.
+
+3. What will you learn from developing this program?
+    - How to read and process tabular data with Python.
+    - How to design pure, reusable functions.
+    - How to use pandas for grouping and aggregation.
+    - How to generate summary reports and charts.
+    - How to write and run unit tests with pytest.
+    - How to separate testable logic from file input/output.
+
+4. What Python modules will your program use?
+    - pandas (data processing)
+    - matplotlib (charts)
+    - csv, datetime, re, pathlib (utilities)
+    - argparse (command-line interface)
+    - pytest (testing)
+
+5. List the names of functions you will need:
+    - load_transactions(path: str) -> pd.DataFrame — reads a CSV file and normalizes columns/dates.
+    - normalize_payee(text: str) -> str — cleans up merchant names.
+    - categorize(df: pd.DataFrame, rules: dict) -> pd.DataFrame — adds a category column using substring rules.
+    - monthly_totals(df: pd.DataFrame) -> pd.DataFrame — groups by year-month and category, sums amounts.
+    - savings_rate(income: float, expenses: float) -> float — returns the savings percentage (0..1).
+    - write_report(df: pd.DataFrame, path: str) -> None — saves the report as CSV.
+    - plot_spending(df: pd.DataFrame, outdir: str) -> list[str] — creates charts and returns file paths.
+    - main() — connects everything (arguments, loading rules, processing, and output).
+
+6. List the names of the test functions you will write:
+    - test_normalize_payee() — check cleaning of merchant names like "STARBUCKS #1234".
+    - test_savings_rate() — test normal cases and invalid income values.
+    - test_categorize() — test categorization on a small sample DataFrame.
+    - test_monthly_totals() — test totals per month and category with simple input.

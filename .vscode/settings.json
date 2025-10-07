@@ -1,0 +1,5 @@
+{
+    "python.analysis.extraPaths": [
+        "./W03-Project-Water-Pressure/test_"
+    ]
+}
